@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Earbuds | O Essencial do Áudio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-soft: #f8f8f6;
+            --bg-dark: #0e0e0e;
+            --text: #111111;
+            --text-muted: #888888;
+            --text-light: #b0b0b0;
+            --accent: #c8a96e;
+            --border: rgba(0,0,0,0.07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── HEADER ── */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 36px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.25s;
+        }
+
+        nav a:hover { color: var(--text); }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 140px 6% 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero-text {
+            opacity: 0;
+            transform: translateY(24px);
+            animation: fadeUp 0.9s ease 0.1s forwards;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.6rem, 4vw, 4rem);
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+            margin-bottom: 24px;
+            color: var(--text);
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 420px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            margin-top: 36px;
+            padding: 14px 32px;
+            border: 1px solid var(--text);
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .hero-cta:hover {
+            background: var(--text);
+            color: white;
+        }
+
+        .hero-visual {
+            opacity: 0;
+            transform: translateY(24px);
+            animation: fadeUp 0.9s ease 0.3s forwards;
+        }
+
+        .hero-image-wrapper {
+            border-radius: 4px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background: var(--bg-soft);
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(8%) contrast(105%);
+            transition: transform 0.8s ease;
+        }
+
+        .hero-image-wrapper:hover img {
+            transform: scale(1.02);
+        }
+
+        /* ── DIVIDER ── */
+        .rule {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 6%;
+            border: none;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── FEATURES ── */
+        .features {
+            padding: 100px 6%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+            font-weight: 400;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .section-sub {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 500px;
+        }
+
+        .section-header {
+            margin-bottom: 72px;
+        }
+
+        .feature-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 100px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .feature-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-block.reverse {
+            direction: rtl;
+        }
+
+        .feature-block.reverse .feature-text {
+            direction: ltr;
+        }
+
+        .feature-tag {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 400;
+            margin-bottom: 18px;
+            color: var(--text);
+            line-height: 1.25;
+        }
+
+        .feature-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        .feature-desc strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .feature-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: grayscale(40%) contrast(108%);
+            transition: filter 0.5s ease, transform 0.5s ease;
+        }
+
+        .feature-image:hover {
+            filter: grayscale(15%) contrast(108%);
+        }
+
+        /* ── SPECS ── */
+        .specs {
+            background-color: var(--bg-dark);
+            padding: 110px 6%;
+            color: white;
+        }
+
+        .specs .section-title { color: white; }
+        .specs .section-sub { color: rgba(255,255,255,0.45); }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(255,255,255,0.07);
+            margin-top: 70px;
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .spec-item {
+            padding: 50px 36px;
+            background: var(--bg-dark);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .spec-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .spec-value {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 400;
+            color: white;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .spec-value span {
+            color: var(--accent);
+        }
+
+        .spec-label {
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .spec-desc {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.35);
+            line-height: 1.55;
+            font-weight: 300;
+        }
+
+        /* ── HIGHLIGHT SPECS (HIGH-END) ── */
+        .highend {
+            padding: 100px 6%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .highend-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-top: 60px;
+        }
+
+        .highend-item {
+            background: var(--bg);
+            padding: 44px 40px;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .highend-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .highend-item:hover {
+            background: var(--bg-soft);
+        }
+
+        .highend-icon {
+            font-size: 1.1rem;
+            margin-bottom: 18px;
+            display: block;
+            color: var(--accent);
+        }
+
+        .highend-title {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--text);
+            letter-spacing: 0.01em;
+        }
+
+        .highend-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        /* ── MATERIALS ── */
+        .materials {
+            background: var(--bg-soft);
+            padding: 110px 6%;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .materials-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .materials-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: grayscale(30%);
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .materials-image.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .materials-content {
+            opacity: 0;
+            transform: translateX(20px);
+            transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s;
+        }
+
+        .materials-content.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .materials-list {
+            list-style: none;
+            margin-top: 40px;
+        }
+
+        .materials-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .materials-list li:first-child {
+            border-top: 1px solid var(--border);
+        }
+
+        .mat-name {
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        .mat-detail {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 300;
+            letter-spacing: 0.03em;
+        }
+
+        /* ── SOUND PROFILE ── */
+        .sound {
+            padding: 100px 6%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .sound-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+            margin-top: 60px;
+        }
+
+        .sound-feature {
+            padding: 36px 0;
+            border-bottom: 1px solid var(--border);
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .sound-feature.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sound-feature:first-child {
+            border-top: 1px solid var(--border);
+        }
+
+        .sound-feature-title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .sound-feature-desc {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.65;
+        }
+
+        .sound-image-wrapper {
+            position: sticky;
+            top: 120px;
+            border-radius: 4px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .sound-image-wrapper.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sound-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--bg-dark);
+            color: white;
+            padding: 70px 6% 40px;
+        }
+
+        .footer-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .footer-brand .logo {
+            color: white;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.35);
+            font-weight: 300;
+            line-height: 1.65;
+            max-width: 280px;
+        }
+
+        .footer-col-title {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul a {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.55);
+            text-decoration: none;
+            font-weight: 300;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul a:hover {
+            color: white;
+        }
+
+        .footer-contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.55);
+            text-decoration: none;
+            font-weight: 300;
+            transition: color 0.2s;
+            margin-top: 4px;
+        }
+
+        .footer-contact-email:hover {
+            color: var(--accent);
+        }
+
+        .footer-contact-email::before {
+            content: '→';
+            font-size: 0.75rem;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-copy {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.25);
+            font-weight: 300;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-legal a {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.25);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-legal a:hover {
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .specs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 110px;
+                gap: 40px;
+            }
+
+            .hero-image-wrapper {
+                aspect-ratio: 16/9;
+            }
+
+            .feature-block,
+            .feature-block.reverse {
+                grid-template-columns: 1fr;
+                direction: ltr;
+                gap: 28px;
+                margin-bottom: 60px;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highend-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .materials-inner,
+            .sound-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .sound-image-wrapper {
+                position: static;
+                aspect-ratio: 16/9;
+                order: -1;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            nav ul { display: none; }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Au<span>r</span>a</a>
+        <nav>
+            <ul>
+                <li><a href="#visao-geral">Visão Geral</a></li>
+                <li><a href="#tecnologia">Tecnologia</a></li>
+                <li><a href="#hardware">Hardware</a></li>
+                <li><a href="#som">Perfil Sonoro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ── HERO ── -->
+    <section class="hero" id="visao-geral">
+        <div class="hero-text">
+            <span class="hero-eyebrow">Aura Earbuds — 2026</span>
+            <h1 class="hero-title">O mundo sob o<br>seu <em>controle.</em></h1>
+            <p class="hero-subtitle">Não apenas cancele o ruído. Filtre a realidade. Os primeiros earbuds que sabem exatamente quem pode falar com você.</p>
+            <a href="#tecnologia" class="hero-cta">Descobrir a tecnologia</a>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=1200&auto=format&fit=crop"
+                     alt="Aura Earbuds"
+                     onerror="this.src='https://images.unsplash.com/photo-1606220588913-b3aea9046c4e?q=80&w=1200&auto=format&fit=crop'">
+            </div>
+        </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- ── FEATURES ── -->
+    <section class="features" id="tecnologia">
+        <div class="section-header">
+            <span class="section-label">Inteligência de Isolamento</span>
+            <h2 class="section-title">Software projetado para<br>máxima concentração.</h2>
+            <p class="section-sub">Cada camada de IA roda localmente no dispositivo, sem nuvem, sem latência.</p>
+        </div>
+
+        <div class="feature-block reveal">
+            <div class="feature-text">
+                <span class="feature-tag">01 — Identificação</span>
+                <h3 class="feature-title">O "Face ID"<br>do Áudio</h3>
+                <p class="feature-desc">Através do aplicativo da Aura, você cria um banco de dados local com as suas <strong>Vozes Conhecidas</strong>. Fale uma frase curta perto do microfone e a nossa IA mapeia o timbre e as características únicas daquela voz. A partir desse momento, os earbuds sabem exatamente quem é quem.</p>
+            </div>
+            <img class="feature-image" src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?q=80&w=800&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="feature-block reverse reveal">
+            <div class="feature-text">
+                <span class="feature-tag">02 — Permissões</span>
+                <h3 class="feature-title">Perfis de<br>Whitelist</h3>
+                <p class="feature-desc">Configure níveis de isolamento por ambiente. No <strong>Modo Casa</strong>, o cancelamento bloqueia barulhos da rua mas vozes autorizadas atravessam instantaneamente. No <strong>Modo Foco</strong>, silêncio absoluto — exceto chamados diretos pelo seu nome.</p>
+            </div>
+            <img class="feature-image" src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=800&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="feature-block reveal">
+            <div class="feature-text">
+                <span class="feature-tag">03 — Atenção Contínua</span>
+                <h3 class="feature-title">Gatilho<br>Nominal</h3>
+                <p class="feature-desc">O microprocessador interno roda um modelo de IA offline em alerta constante para o seu nome. Mesmo que a pessoa não esteja cadastrada, se chamarem você em voz alta, o sistema corta o isolamento de forma imperceptível — e reativa quando o ruído volta.</p>
+            </div>
+            <img class="feature-image" src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop" alt="">
+        </div>
+    </section>
+
+    <!-- ── SPECS ── -->
+    <section class="specs" id="hardware">
+        <div style="max-width:1300px; margin:0 auto;">
+            <div class="section-header">
+                <span class="section-label" style="color:var(--accent)">Hardware</span>
+                <h2 class="section-title">Construído sem<br>compromissos.</h2>
+                <p class="section-sub" style="color:rgba(255,255,255,0.4)">Componentes de grau acústico para uma experiência impecável.</p>
+            </div>
+
+            <div class="specs-grid">
+                <div class="spec-item reveal">
+                    <span class="spec-value">40<span>h</span></span>
+                    <span class="spec-label">Autonomia Total</span>
+                    <p class="spec-desc">Até 8 horas contínuas nos fones, com recargas rápidas no case magnético com carregamento wireless Qi.</p>
+                </div>
+                <div class="spec-item reveal">
+                    <span class="spec-value">46<span>dB</span></span>
+                    <span class="spec-label">Cancelamento de Ruído</span>
+                    <p class="spec-desc">ANC adaptativo de dupla camada que bloqueia do motor do avião às conversas de escritório.</p>
+                </div>
+                <div class="spec-item reveal">
+                    <span class="spec-value">Hi<span>-Res</span></span>
+                    <span class="spec-label">Áudio de Alta Resolução</span>
+                    <p class="spec-desc">Drivers dinâmicos de grafeno de 11mm para graves precisos e agudos cristalinos sem distorção.</p>
+                </div>
+                <div class="spec-item reveal">
+                    <span class="spec-value">5<span>.4</span></span>
+                    <span class="spec-label">Bluetooth Multiponto</span>
+                    <p class="spec-desc">Conexão simultânea entre notebook e smartphone com latência de 30ms para vídeo sem atraso.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── HIGH-END FEATURES ── -->
+    <section class="highend">
+        <div class="section-header">
+            <span class="section-label">Refinamento High-End</span>
+            <h2 class="section-title">Cada detalhe,<br>deliberado.</h2>
+            <p class="section-sub">Desenvolvido para quem não aceita que "bom o suficiente" seja suficiente.</p>
+        </div>
+
+        <div class="highend-grid">
+            <div class="highend-item reveal">
+                <span class="highend-icon">◈</span>
+                <h4 class="highend-title">Codec LDAC &amp; aptX Lossless</h4>
+                <p class="highend-desc">Suporte nativo a LDAC (990 kbps) e aptX Lossless para transmissão sem perdas a até 24-bit/96kHz. Ouça exatamente o que o artista gravou, sem compressão de qualidade no caminho.</p>
+            </div>
+            <div class="highend-item reveal">
+                <span class="highend-icon">◈</span>
+                <h4 class="highend-title">Processador Neural Dedicado</h4>
+                <p class="highend-desc">Um chip neural de 6 núcleos exclusivo para processamento de áudio e IA roda inteiramente offline. Sem latência de rede, sem dependência de nuvem, sem comprometimento de privacidade.</p>
+            </div>
+            <div class="highend-item reveal">
+                <span class="highend-icon">◈</span>
+                <h4 class="highend-title">Áudio Espacial Adaptativo</h4>
+                <p class="highend-desc">Head-tracking de 6 eixos com acelerômetro e giroscópio de alta precisão. O estágio sonoro se reconfigura em tempo real conforme o movimento da cabeça, ancorando o som no espaço ao seu redor.</p>
+            </div>
+            <div class="highend-item reveal">
+                <span class="highend-icon">◈</span>
+                <h4 class="highend-title">Microfones Beamforming 6-Array</h4>
+                <p class="highend-desc">Seis microfones MEMS de alta fidelidade com formação de feixe adaptativa isolam sua voz com precisão cirúrgica, entregando chamadas cristalinas mesmo em ambientes extremamente ruidosos.</p>
+            </div>
+            <div class="highend-item reveal">
+                <span class="highend-icon">◈</span>
+                <h4 class="highend-title">EQ Personalizado por IA</h4>
+                <p class="highend-desc">Na primeira configuração, o app executa um protocolo audiométrico de dois minutos para mapear a resposta auditiva do usuário e calibrar o perfil sonoro de forma única — igual a um audiologista particular.</p>
+            </div>
+            <div class="highend-item reveal">
+                <span class="highend-icon">◈</span>
+                <h4 class="highend-title">Case com Display E-Ink</h4>
+                <p class="highend-desc">O estojo carregador possui um display E-Ink de baixíssimo consumo que exibe bateria, perfil ativo e notificações importantes sem acender a tela do smartphone. Design funcional, não decorativo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── MATERIALS ── -->
+    <section class="materials">
+        <div class="materials-inner">
+                <img class="materials-image reveal"
+                 src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop"
+                 alt="Detalhe do material">
+            <div class="materials-content reveal">
+                <span class="section-label">Materiais</span>
+                <h2 class="section-title">Feito para durar,<br>projetado para tocar.</h2>
+                <p class="section-sub">Materiais escolhidos pela resposta tátil, não só pela aparência.</p>
+                <ul class="materials-list">
+                    <li>
+                        <span class="mat-name">Corpo externo</span>
+                        <span class="mat-detail">Alumínio anodizado série 7000</span>
+                    </li>
+                    <li>
+                        <span class="mat-name">Ponta auricular</span>
+                        <span class="mat-detail">Silicone médico em 4 tamanhos</span>
+                    </li>
+                    <li>
+                        <span class="mat-name">Driver</span>
+                        <span class="mat-detail">Diafragma de grafeno 11mm</span>
+                    </li>
+                    <li>
+                        <span class="mat-name">Case</span>
+                        <span class="mat-detail">Policarbonato com acabamento fosco</span>
+                    </li>
+                    <li>
+                        <span class="mat-name">Resistência</span>
+                        <span class="mat-detail">IPX5 — respingos e suor</span>
+                    </li>
+                    <li>
+                        <span class="mat-name">Peso por unidade</span>
+                        <span class="mat-detail">4.8g — imperceptível no uso</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SOUND PROFILE ── -->
+    <section class="sound" id="som">
+        <div class="section-header">
+            <span class="section-label">Perfil Sonoro</span>
+            <h2 class="section-title">Áudio que não<br>esconde nada.</h2>
+            <p class="section-sub">Sintonizado por engenheiros acústicos para reprodução de referência — fiel à fonte.</p>
+        </div>
+
+        <div class="sound-inner">
+            <div>
+                <div class="sound-feature reveal">
+                    <h4 class="sound-feature-title">Resposta de frequência plana</h4>
+                    <p class="sound-feature-desc">Curva de frequência calibrada para 10Hz–40kHz com variação máxima de ±1.5dB na faixa audível. Graves não inflados, médios precisos, agudos sem fadiga.</p>
+                </div>
+                <div class="sound-feature reveal">
+                    <h4 class="sound-feature-title">Modo Studio Reference</h4>
+                    <p class="sound-feature-desc">Perfil de equalização neutro para produtores e engenheiros de áudio que precisam monitorar mixagens com fidelidade absoluta — mesmo fora do estúdio.</p>
+                </div>
+                <div class="sound-feature reveal">
+                    <h4 class="sound-feature-title">Crossfeed analógico digital</h4>
+                    <p class="sound-feature-desc">Simulação do efeito de crossfeed de amplificadores valvulados para reduzir a fadiga auditiva em sessões longas, tornando o estágio sonoro mais natural e tridimensional.</p>
+                </div>
+                <div class="sound-feature reveal">
+                    <h4 class="sound-feature-title">Distorção harmônica &lt; 0.05%</h4>
+                    <p class="sound-feature-desc">THD+N abaixo de 0.05% em toda a faixa de operação. Um nível que rivaliza com monitores de estúdio de referência de alto custo.</p>
+                </div>
+                <div class="sound-feature reveal">
+                    <h4 class="sound-feature-title">Modo Concert Hall</h4>
+                    <p class="sound-feature-desc">Reverberação computada em tempo real que reconstrói a acústica de salas de concerto catalogadas — da Carnegie Hall ao Suntory Hall de Tóquio.</p>
+                </div>
+            </div>
+            <div class="sound-image-wrapper reveal">
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=800&auto=format&fit=crop" alt="Estúdio de áudio">
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Au<span>r</span>a</a>
+                    <p>Projetado para quem leva o áudio a sério. Cada componente escolhido por uma razão — nenhuma concessão ao longo do caminho.</p>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-col-title">Produto</p>
+                    <ul>
+                        <li><a href="#visao-geral">Visão Geral</a></li>
+                        <li><a href="#tecnologia">Tecnologia IA</a></li>
+                        <li><a href="#hardware">Especificações</a></li>
+                        <li><a href="#som">Perfil Sonoro</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-col-title">Contato</p>
+                    <ul>
+                        <li>
+                            <a href="mailto:contato@aura-audio.com" class="footer-contact-email">contato@aura-audio.com</a>
+                        </li>
+                        <li>
+                            <a href="mailto:suporte@aura-audio.com" class="footer-contact-email">suporte@aura-audio.com</a>
+                        </li>
+                        <li>
+                            <a href="mailto:imprensa@aura-audio.com" class="footer-contact-email">imprensa@aura-audio.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; 2026 Aura Inc. Todos os direitos reservados.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Garantia</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, i) => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const siblings = Array.from(el.parentNode.children);
+                        const idx = siblings.indexOf(el);
+                        el.style.transitionDelay = `${idx * 0.08}s`;
+                        el.classList.add('visible');
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
